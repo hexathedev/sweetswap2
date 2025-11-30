@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Match-3 Web Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Sweet Tiles</h1>
+      <div class="hud">
+        <div>Score: <span id="score">0</span></div>
+        <div>Moves: <span id="moves">0</span></div>
+        <div id="message"></div>
+      </div>
+    </header>
+    <main>
+      <div id="board"></div>
+      <div class="controls">
+        <button id="restart">Restart</button>
+        <button id="resetScore">Reset Score</button>
+      </div>
+    </main>
+    <footer>
+      <small>Designed for Telegram Web Apps — open inside Telegram for WebApp API features.</small>
+    </footer>
+  </div>
+  <script src="game.js" defer></script>
+  <script>
+    // Telegram WebApp integration: if running inside Telegram, adjust theme/background
+    (function(){
+      try{
+        if(window.Telegram && window.Telegram.WebApp){
+          const WebApp = window.Telegram.WebApp;
+          WebApp.expand();
+          document.documentElement.style.background = WebApp.themeParams.bg_color || "";
+        }
+      }catch(e){/* no Telegram */}
+    })();
+  </script>
+</body>
+</html>

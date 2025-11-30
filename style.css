@@ -1,0 +1,36 @@
+*{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;padding:0}
+:root{
+  --board-size: min(92vmin,640px);
+  --tile-size: calc(var(--board-size) / 8);
+}
+body{display:flex;min-height:100vh;align-items:center;justify-content:center;background:linear-gradient(180deg,#f6f9ff,#eaf0ff);padding:20px;color:#0b2b4a}
+#app{width:100%;max-width:900px;background:rgba(255,255,255,0.9);border-radius:14px;padding:18px;box-shadow:0 8px 30px rgba(11,43,74,0.12)}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+header h1{font-size:20px;color:#0b2b4a}
+.hud{display:flex;gap:12px;align-items:center}
+.hud div{background:#f1f6ff;padding:8px 10px;border-radius:8px;font-weight:600}
+#board{width:var(--board-size);height:var(--board-size);display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);gap:6px;margin:12px auto;padding:6px;background:linear-gradient(180deg,#ffffff,#f8fbff);border-radius:12px;box-shadow:inset 0 2px 6px rgba(11,43,74,0.03)}
+.tile{width:100%;height:100%;border-radius:12px;display:flex;align-items:center;justify-content:center;user-select:none;cursor:pointer;transition:transform .18s ease,opacity .18s ease}
+.tile.inner{border-radius:10px}
+.candy{width:64%;height:64%;border-radius:50%;box-shadow:inset 0 -6px rgba(0,0,0,0.06),0 6px 10px rgba(11,43,74,0.06)}
+.c0{background:linear-gradient(180deg,#ffd1dc,#ff9fb5)} /* pink */
+.c1{background:linear-gradient(180deg,#ffd59a,#ffb347)} /* orange */
+.c2{background:linear-gradient(180deg,#fff59a,#ffd54a)} /* yellow */
+.c3{background:linear-gradient(180deg,#b6e7a9,#6fcf97)} /* green */
+.c4{background:linear-gradient(180deg,#9fd6ff,#66b3ff)} /* blue */
+.c5{background:linear-gradient(180deg,#d6b3ff,#b68cff)} /* purple */
+.c6{background:linear-gradient(180deg,#ffd0b3,#ffb380)} /* peach */
+.c7{background:linear-gradient(180deg,#cde7ff,#9fd1ff)} /* light blue */
+
+.tile.removed{opacity:0;transform:scale(.3) rotate(10deg)}
+
+.controls{display:flex;gap:8px;justify-content:center;margin-top:6px}
+button{background:#0b6df0;color:white;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+button:active{transform:translateY(1px)}
+
+#message{min-width:220px;text-align:center;color:#0b2b4a;font-weight:700}
+footer{margin-top:8px;text-align:center;color:#577;opacity:.9}
+@media(max-width:600px){
+  header h1{font-size:16px}
+  .hud div{padding:6px 8px}
+}
